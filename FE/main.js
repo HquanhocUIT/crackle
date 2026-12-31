@@ -41,7 +41,9 @@ createIcons({
   },
 })
 const panel = $('panel')
-const endpoint = import.meta.env.VITE_API_URL || '/api/daily'
+const endpoint = import.meta.env.VITE_API_URL || (import.meta.env.PROD
+  ? 'https://root-routes-crackle.onrender.com/api/daily'
+  : '/api/daily')
 const best = JSON.parse(localStorage.getItem('roots-best') || '{}')
 let muted = localStorage.getItem('roots-mute') === 'yes',
   audio
