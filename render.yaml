@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: root-routes-crackle
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: node --test BE/game.test.js
+    startCommand: node BE/server.js
+    healthCheckPath: /health

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#95dcca" />
+    <meta
+      name="description"
+      content="Grow a seedling through six floating gardens. Plot a root path to every water drop before you run out of energy."
+    />
+    <title>Root Routes · A garden puzzle</title>
+    <link rel="icon" href="/sprout.svg" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas
+      id="world"
+      aria-label="Garden puzzle. Select highlighted tiles or use arrow keys to grow your root."
+      tabindex="0"
+    ></canvas>
+    <header>
+      <div class="brand"><img src="/sprout.svg" alt="" />Root Routes</div>
+      <button id="levels" class="paper">
+        <i data-lucide="layout-grid"></i
+        ><span><small id="level"></small><strong id="name"></strong></span
+        ><i data-lucide="chevron-down"></i>
+      </button>
+      <nav>
+        <button id="day" class="paper" title="Daily challenge">
+          <i data-lucide="calendar-days"></i><span>Daily</span>
+        </button>
+        <button id="sound" class="round" aria-label="Mute sound"></button>
+        <button
+          id="help"
+          class="round"
+          title="How to play"
+          aria-label="How to play"
+        >
+          <i data-lucide="circle-help"></i>
+        </button>
+      </nav>
+    </header>
+    <aside class="paper" aria-live="polite">
+      <section>
+        <b class="blue"><i data-lucide="droplet"></i></b>
+        <div><small>Water</small><strong id="water"></strong></div>
+      </section>
+      <section>
+        <b class="orange"><i data-lucide="zap"></i></b>
+        <div><small>Energy</small><strong id="energy"></strong></div>
+      </section>
+      <div id="bar"><div></div></div>
+    </aside>
+    <footer>
+      <div class="turn">
+        <button
+          class="round"
+          id="left"
+          aria-label="Rotate left"
+          title="Rotate left (Q)"
+        >
+          <i data-lucide="rotate-ccw"></i>
+        </button>
+        <button
+          class="round"
+          id="right"
+          aria-label="Rotate right"
+          title="Rotate right (E)"
+        >
+          <i data-lucide="rotate-cw"></i>
+        </button>
+      </div>
+      <div class="bottom">
+        <span id="message" role="status"></span>
+        <div class="actions paper">
+          <button id="undo"><i data-lucide="undo-2"></i>Undo</button>
+          <button id="restart"><i data-lucide="refresh-cw"></i>Reset</button>
+          <button id="hint"><i data-lucide="lightbulb"></i>Hint</button>
+        </div>
+      </div>
+    </footer>
+    <dialog id="panel" class="paper"></dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

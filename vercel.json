@@ -1,0 +1,6 @@
+{
+  "installCommand": "npm ci --prefix FE",
+  "buildCommand": "npm run build --prefix FE",
+  "outputDirectory": "FE/dist",
+  "framework": null
+}
