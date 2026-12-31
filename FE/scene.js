@@ -439,6 +439,11 @@ export function createScene(canvas, select, rotate) {
       ),
       camera,
     )
+    // A floating drop can project above the footprint of its tile.
+    for (const { i } of options) {
+      const drop = drops.get(i)
+      if (drop && ray.intersectObject(drop.water, true).length) return i
+    }
     ray.ray.intersectPlane(plane, point)
     const x = Math.round(point.x),
       z = Math.round(point.z)
